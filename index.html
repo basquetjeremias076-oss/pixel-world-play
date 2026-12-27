@@ -1,1252 +1,450 @@
 
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#080817">
-<title>PIXEL WORLD | Arcade</title>
-
-<style>
-:root {
-  --bg:#080817;
-  --panel:#111126;
-  --cyan:#00f5ff;
-  --purple:#a855f7;
-  --pink:#ff28a8;
-  --text:#f4f4ff;
-  --muted:#9696b8;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% 0%,#201044 0%,transparent 45%),
-    var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 6%;
-  background:#080817ef;
-  border-bottom:1px solid #29294b;
-  backdrop-filter:blur(15px);
-}
-.logo {
-  font-size:21px;font-weight:900;letter-spacing:2px;
-  color:white;text-shadow:0 0 12px var(--cyan);
-}
-.logo span {color:var(--cyan)}
-nav {display:flex;gap:20px}
-nav a {
-  color:var(--muted);text-decoration:none;font-size:13px;
-}
-nav a:hover {color:var(--cyan)}
-.hero {
-  min-height:370px;padding:75px 20px 55px;
-  text-align:center;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-}
-.tag {
-  color:var(--cyan);font-size:11px;letter-spacing:4px;
-  border:1px solid #00f5ff66;border-radius:30px;
-  padding:8px 16px;
-}
-.hero h1 {
-  font-size:clamp(42px,9vw,76px);
-  margin:22px 0 10px;font-weight:1000;
-  letter-spacing:-3px;
-  text-shadow:0 0 12px #00f5ff88,0 0 35px #a855f788;
-}
-.hero h1 span {color:var(--cyan)}
-.hero p {color:var(--muted);max-width:500px;line-height:1.6}
-.btn {
-  border:0;border-radius:9px;padding:14px 22px;
-  background:linear-gradient(100deg,var(--cyan),#8b5cf6);
-  color:#070716;font-weight:900;cursor:pointer;
-  box-shadow:0 0 20px #00f5ff33;
-}
-.btn:hover {filter:brightness(1.15);transform:translateY(-2px)}
-section {padding:35px 6%;scroll-margin-top:75px}
-.section-title {font-size:25px;margin:0 0 8px}
-.section-sub {color:var(--muted);font-size:13px;margin-bottom:25px}
-.games {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
-}
-.game-card {
-  background:linear-gradient(145deg,#191933,#101020);
-  border:1px solid #34345a;border-radius:16px;overflow:hidden;
-  transition:.2s;
-}
-.game-card:hover {
-  transform:translateY(-5px);border-color:var(--cyan);
-  box-shadow:0 0 25px #00f5ff22;
-}
-.game-art {
-  height:150px;display:grid;place-items:center;
-  font-size:62px;
-  background:radial-gradient(circle,#3b176b,#101020 70%);
-}
-.game-info {padding:18px}
-.game-info h3 {margin:0 0 8px}
-.game-info p {color:var(--muted);font-size:13px;line-height:1.5}
-.game-info button {width:100%;margin-top:8px}
-.label {
-  display:inline-block;color:var(--cyan);font-size:10px;
-  letter-spacing:2px;margin-bottom:10px;
-}
-.game-box {
-  max-width:760px;margin:auto;padding:15px;
-  background:#101020;border:1px solid #38385e;
-  border-radius:18px;box-shadow:0 0 35px #a855f722;
-}
-.game-top {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:5px 3px 14px;
-}
-.score {color:var(--cyan);font-weight:bold}
-canvas {
-  width:100%;display:block;aspect-ratio:16/10;
-  background:#070713;border:1px solid #29294c;
-  border-radius:10px;touch-action:none;
-}
-.game-controls {
-  display:flex;justify-content:center;gap:12px;
-  flex-wrap:wrap;margin-top:13px;
-}
-.game-controls button {
-  background:#222244;color:white;border:1px solid #55558a;
-  padding:12px 20px;border-radius:9px;cursor:pointer;
-}
-.game-controls .start {
-  background:var(--cyan);color:#080817;font-weight:bold;
-}
-.help {text-align:center;color:var(--muted);font-size:12px;margin:12px 0 2px}
-
-/* NEON EVOLUTION */
-#evolutionCanvas {
-  height:min(65vh,620px);
-  min-height:300px;
-  aspect-ratio:16/10;
-  background:#03050c;
-}
-.evolution-stage {
-  position:relative;
-  overflow:hidden;
-  border-radius:10px;
-}
-.evo-hud {
-  position:absolute;
-  top:13px;
-  left:0;
-  width:100%;
-  text-align:center;
-  pointer-events:none;
-  z-index:2;
-}
-.evo-hud h3 {
-  margin:0;
-  font-size:19px;
-  letter-spacing:3px;
-  color:#83fff0;
-  text-shadow:0 0 15px #00ffe0;
-}
-.evo-score {
-  margin-top:8px;
-  color:white;
-  font-size:13px;
-  text-shadow:0 0 8px #00eaff;
-}
-.evo-hint {
-  position:absolute;
-  bottom:12px;
-  left:0;
-  width:100%;
-  text-align:center;
-  color:#9aabba;
-  font-size:10px;
-  pointer-events:none;
-  z-index:2;
-  text-shadow:0 0 5px #000;
-}
-.evo-gameover {
-  display:none;
-  position:absolute;
-  inset:0;
-  background:#000c;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  color:white;
-  text-align:center;
-  z-index:4;
-}
-.evo-gameover h2 {
-  font-size:32px;
-  color:#ff397e;
-  text-shadow:0 0 20px #ff0066;
-  margin-bottom:12px;
-}
-.evo-gameover p {margin:0 0 20px}
-.evo-gameover button {
-  background:#00eac0;
-  border:0;
-  border-radius:12px;
-  padding:14px 23px;
-  color:#001a19;
-  font-size:14px;
-  font-weight:bold;
-}
-.feedback {
-  max-width:650px;margin:auto;background:var(--panel);
-  border:1px solid #333354;border-radius:15px;padding:23px;
-}
-.feedback p {color:var(--muted);font-size:14px;line-height:1.6}
-.feedback textarea {
-  width:100%;min-height:100px;resize:vertical;
-  border:1px solid #41416a;background:#080817;color:white;
-  border-radius:9px;padding:13px;font:inherit;
-}
-.feedback button {margin-top:12px}
-footer {
-  text-align:center;padding:30px 15px;color:#777796;
-  border-top:1px solid #282844;font-size:12px;
-}
-@media(max-width:520px) {
-  header {padding:14px 5%}
-  nav {gap:12px}
-  nav a {font-size:11px}
-  .logo {font-size:17px}
-  section {padding-left:5%;padding-right:5%}
-  .hero {min-height:330px}
-  .game-box {padding:10px}
-  .game-top {font-size:13px}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">PIXEL <span>WORLD</span></div>
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#juegos">Juegos</a>
-    <a href="#arcade">Arcade</a>
-  </nav>
-</header>
-
-<main>
-  <div class="hero" id="inicio">
-    <div class="tag">UN UNIVERSO DE JUEGOS</div>
-    <h1>PIXEL <span>WORLD</span></h1>
-    <p>Entra, juega y descubre nuevos mundos. Tus videojuegos favoritos directamente desde el navegador.</p>
-    <button class="btn" onclick="document.querySelector('#juegos').scrollIntoView()">
-      EXPLORAR JUEGOS
-    </button>
-  </div>
-
-  <section id="juegos">
-    <h2 class="section-title">Sala de juegos</h2>
-    <p class="section-sub">Elige tu próxima aventura arcade.</p>
-
-    <div class="games">
-
-      <article class="game-card">
-        <div class="game-art">🚀</div>
-        <div class="game-info">
-          <span class="label">ARCADE · DISPONIBLE</span>
-          <h3>Neon Collector</h3>
-          <p>Recoge energía, esquiva obstáculos y consigue la máxima puntuación.</p>
-          <button class="btn" onclick="document.querySelector('#arcade').scrollIntoView()">
-            JUGAR AHORA
-          </button>
-        </div>
-      </article>
-
-      <article class="game-card">
-        <div class="game-art">🐍</div>
-        <div class="game-info">
-          <span class="label">ARCADE · DISPONIBLE</span>
-          <h3>Neon Evolution</h3>
-          <p>Controla una serpiente de energía, recoge núcleos y evoluciona.</p>
-          <button class="btn" onclick="document.querySelector('#evolution').scrollIntoView()">
-            JUGAR AHORA
-          </button>
-        </div>
-      </article>
-
-      <article class="game-card">
-        <div class="game-art">🌀</div>
-        <div class="game-info">
-          <span class="label">PRÓXIMAMENTE</span>
-          <h3>Pixel Runner</h3>
-          <p>Prepárate para correr por un mundo lleno de desafíos.</p>
-          <button class="btn" onclick="comingSoon()">PRÓXIMAMENTE</button>
-        </div>
-      </article>
-
-      <article class="game-card">
-        <div class="game-art">👾</div>
-        <div class="game-info">
-          <span class="label">PRÓXIMAMENTE</span>
-          <h3>Space Attack</h3>
-          <p>Un universo arcade lleno de retos y sorpresas.</p>
-          <button class="btn" onclick="comingSoon()">PRÓXIMAMENTE</button>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- JUEGO 1: NEON COLLECTOR -->
-  <section id="arcade">
-    <h2 class="section-title">Neon Collector</h2>
-    <p class="section-sub">Tu primera aventura en PIXEL WORLD.</p>
-
-    <div class="game-box">
-      <div class="game-top">
-        <strong>🚀 NEON COLLECTOR</strong>
-        <div class="score">PUNTOS: <span id="score">0</span></div>
-      </div>
-
-      <canvas id="game" width="800" height="500"></canvas>
-
-      <div class="game-controls">
-        <button class="start" id="startBtn" onclick="startGame()">▶ JUGAR</button>
-        <button onclick="pauseGame()">Ⅱ PAUSAR</button>
-        <button onclick="resetGame()">↻ REINICIAR</button>
-      </div>
-      <p class="help">Mueve tu nave con el dedo o con las flechas del teclado.</p>
-    </div>
-  </section>
-
-  <!-- JUEGO 2: NEON EVOLUTION -->
-  <section id="evolution">
-    <h2 class="section-title">Neon Evolution</h2>
-    <p class="section-sub">Una serpiente de energía que evoluciona con cada núcleo.</p>
-
-    <div class="game-box">
-      <div class="game-top">
-        <strong>🐍 NEON EVOLUTION 4.0</strong>
-        <div class="score">ENERGÍA: <span id="evoScore">0</span></div>
-      </div>
-
-      <div class="evolution-stage">
-        <div class="evo-hud">
-          <h3>NEON EVOLUTION</h3>
-          <div class="evo-score" id="evoLevel">ENERGÍA: 0 · NIVEL: 1</div>
-        </div>
-
-        <canvas id="evolutionCanvas"></canvas>
-
-        <div class="evo-hint">
-          MANTÉN EL DEDO EN LA DIRECCIÓN QUE QUIERAS IR
-        </div>
-
-        <div class="evo-gameover" id="evoGameover">
-          <h2>GAME OVER</h2>
-          <p id="evoFinalScore"></p>
-          <button onclick="restartEvolution()">VOLVER A JUGAR</button>
-        </div>
-      </div>
-
-      <div class="game-controls">
-        <button class="start" id="evoStartBtn" onclick="startEvolution()">▶ JUGAR</button>
-        <button onclick="pauseEvolution()">Ⅱ PAUSAR</button>
-        <button onclick="restartEvolution()">↻ REINICIAR</button>
-      </div>
-
-      <p class="help">Guía la serpiente con tu dedo. Evita las paredes y tu propio cuerpo.</p>
-    </div>
-  </section>
-
-  <section id="sugerencias">
-    <h2 class="section-title">Tu opinión importa</h2>
-    <p class="section-sub">Ayúdanos a mejorar PIXEL WORLD.</p>
-    <div class="feedback">
-      <h3>¿Qué juego te gustaría ver?</h3>
-      <p>Escribe una idea o sugerencia. Esta versión es una demostración: todavía no envía ni publica mensajes.</p>
-      <textarea id="suggestion" maxlength="300" placeholder="Escribe una sugerencia sin incluir datos personales..."></textarea>
-      <button class="btn" onclick="sendSuggestion()">ENVIAR SUGERENCIA</button>
-      <p id="feedbackMessage" aria-live="polite"></p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  PIXEL WORLD © 2026 · JUEGA A TU MANERA
-</footer>
-
-<script>
-function comingSoon() {
-  alert("¡Este juego llegará próximamente a PIXEL WORLD!");
-}
-
-function sendSuggestion() {
-  const field = document.getElementById("suggestion");
-  const message = document.getElementById("feedbackMessage");
-
-  if (!field.value.trim()) {
-    message.textContent = "Escribe una idea primero.";
-    return;
-  }
-
-  message.textContent =
-    "¡Gracias por tu idea! El envío de sugerencias estará disponible próximamente.";
-  field.value = "";
-}
-
 /* =========================================
-   JUEGO 1: NEON COLLECTOR
+   PIXEL WORLD - NEON EVOLUTION
+   MOTOR DE SERPIENTE REPARADO
 ========================================= */
 
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-const scoreText = document.getElementById("score");
+(() => {
+  const canvas = document.getElementById("evolutionCanvas");
+  if (!canvas) return;
 
-let player = {x:400,y:420,r:17};
-let coins = [];
-let enemies = [];
-let score = 0;
-let running = false;
-let gameOver = false;
-let animation;
-let frame = 0;
-let keys = {};
-let pointer = null;
+  const ctx = canvas.getContext("2d");
 
-function newCoin() {
-  return {
-    x:25 + Math.random()*750,
-    y:-20,
-    r:9,
-    speed:2 + Math.random()*2
-  };
-}
+  const W = 800;
+  const H = 500;
+  const CELL = 25;
+  const COLS = W / CELL;
+  const ROWS = H / CELL;
 
-function newEnemy() {
-  return {
-    x:25 + Math.random()*750,
-    y:-30,
-    w:25 + Math.random()*25,
-    h:25 + Math.random()*25,
-    speed:2 + Math.random()*2
-  };
-}
+  canvas.width = W;
+  canvas.height = H;
 
-function resetGame() {
-  cancelAnimationFrame(animation);
-  player = {x:400,y:420,r:17};
-  coins = [];
-  enemies = [];
-  score = 0;
-  frame = 0;
-  running = false;
-  gameOver = false;
-  pointer = null;
-  scoreText.textContent = score;
-  draw();
-  document.getElementById("startBtn").textContent = "▶ JUGAR";
-}
+  let snake = [];
+  let food = null;
+  let direction = { x: 1, y: 0 };
+  let nextDirection = { x: 1, y: 0 };
 
-function startGame() {
-  if (running) return;
-  if (gameOver) resetGame();
-  running = true;
-  document.getElementById("startBtn").textContent = "▶ EN JUEGO";
-  loop();
-}
+  let score = 0;
+  let level = 1;
+  let running = false;
+  let gameOver = false;
+  let loopTimer = null;
 
-function pauseGame() {
-  if (!running) return;
-  running = false;
-  cancelAnimationFrame(animation);
-  document.getElementById("startBtn").textContent = "▶ CONTINUAR";
-  draw();
-  centerText("PAUSADO", "Pulsa CONTINUAR para volver");
-}
+  let particles = [];
+  let lastTouch = null;
 
-function endGame() {
-  running = false;
-  gameOver = true;
-  cancelAnimationFrame(animation);
-  document.getElementById("startBtn").textContent = "▶ VOLVER A JUGAR";
-  draw();
-  centerText("¡FIN DEL JUEGO!", "Puntuación: " + score);
-}
+  const scoreElement =
+    document.getElementById("evoScore") ||
+    document.getElementById("evoScoreText");
 
-function centerText(title, subtitle) {
-  ctx.fillStyle = "#080817bb";
-  ctx.fillRect(0,0,800,500);
-  ctx.textAlign = "center";
-  ctx.shadowBlur = 18;
-  ctx.shadowColor = "#00f5ff";
-  ctx.fillStyle = "#00f5ff";
-  ctx.font = "bold 38px Arial";
-  ctx.fillText(title,400,235);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "white";
-  ctx.font = "18px Arial";
-  ctx.fillText(subtitle,400,275);
-}
+  const levelElement =
+    document.getElementById("evoLevelText") ||
+    document.getElementById("evoLevel");
 
-function draw() {
-  ctx.clearRect(0,0,800,500);
+  const hintElement =
+    document.getElementById("evoHint");
 
-  ctx.fillStyle = "#ffffff";
-  for(let i=0;i<55;i++) {
-    const x=(i*137)%800;
-    const y=(i*83)%500;
-    ctx.globalAlpha=0.25+(i%4)*0.15;
-    ctx.fillRect(x,y,2,2);
-  }
-  ctx.globalAlpha=1;
+  const overlay =
+    document.getElementById("evoGameOver") ||
+    document.getElementById("evolutionGameOver");
 
-  for(const c of coins) {
-    ctx.shadowBlur=18;
-    ctx.shadowColor="#00f5ff";
-    ctx.fillStyle="#00f5ff";
-    ctx.beginPath();
-    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
-    ctx.fill();
-  }
-
-  for(const e of enemies) {
-    ctx.shadowBlur=15;
-    ctx.shadowColor="#ff286b";
-    ctx.fillStyle="#ff286b";
-    ctx.fillRect(e.x,e.y,e.w,e.h);
-  }
-
-  ctx.shadowBlur=25;
-  ctx.shadowColor="#b34cff";
-  ctx.fillStyle="#b34cff";
-  ctx.beginPath();
-  ctx.moveTo(player.x,player.y-22);
-  ctx.lineTo(player.x-19,player.y+17);
-  ctx.lineTo(player.x,player.y+9);
-  ctx.lineTo(player.x+19,player.y+17);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.shadowBlur=0;
-}
-
-function loop() {
-  if(!running) return;
-  frame++;
-
-  const speed=5;
-  if(keys.ArrowLeft || keys.a) player.x-=speed;
-  if(keys.ArrowRight || keys.d) player.x+=speed;
-  if(keys.ArrowUp || keys.w) player.y-=speed;
-  if(keys.ArrowDown || keys.s) player.y+=speed;
-
-  if(pointer) {
-    const rect=canvas.getBoundingClientRect();
-    const targetX=(pointer.x-rect.left)*800/rect.width;
-    const targetY=(pointer.y-rect.top)*500/rect.height;
-    player.x+=(targetX-player.x)*0.12;
-    player.y+=(targetY-player.y)*0.12;
-  }
-
-  player.x=Math.max(20,Math.min(780,player.x));
-  player.y=Math.max(25,Math.min(475,player.y));
-
-  if(frame%48===0) coins.push(newCoin());
-  if(frame%85===0) enemies.push(newEnemy());
-
-  for(const c of coins) c.y+=c.speed;
-  for(const e of enemies) e.y+=e.speed;
-
-  coins=coins.filter(c=>{
-    const d=Math.hypot(player.x-c.x,player.y-c.y);
-    if(d<player.r+c.r) {
-      score+=10;
-      scoreText.textContent=score;
-      return false;
+  function updateHUD() {
+    if (scoreElement) {
+      scoreElement.textContent = score;
     }
-    return c.y<530;
-  });
 
-  for(const e of enemies) {
-    const hit =
-      player.x+12>e.x &&
-      player.x-12<e.x+e.w &&
-      player.y+12>e.y &&
-      player.y-12<e.y+e.h;
+    if (levelElement) {
+      levelElement.textContent =
+        "ENERGÍA: " + score + " · NIVEL: " + level;
+    }
+  }
 
-    if(hit) {
+  function createFood() {
+    let position;
+    let attempts = 0;
+
+    do {
+      position = {
+        x: Math.floor(Math.random() * COLS),
+        y: Math.floor(Math.random() * ROWS)
+      };
+
+      attempts++;
+    } while (
+      snake.some(part =>
+        part.x === position.x &&
+        part.y === position.y
+      ) &&
+      attempts < 1000
+    );
+
+    food = position;
+  }
+
+  function resetGame() {
+    snake = [
+      { x: 8, y: 10 },
+      { x: 7, y: 10 },
+      { x: 6, y: 10 }
+    ];
+
+    direction = { x: 1, y: 0 };
+    nextDirection = { x: 1, y: 0 };
+
+    score = 0;
+    level = 1;
+    particles = [];
+
+    gameOver = false;
+    running = false;
+
+    createFood();
+    updateHUD();
+    draw();
+
+    if (overlay) {
+      overlay.style.display = "none";
+    }
+
+    if (hintElement) {
+      hintElement.textContent =
+        "Recoge las bolitas de energía y evita chocar.";
+    }
+  }
+
+  function changeDirection(x, y) {
+    if (
+      x === -direction.x &&
+      y === -direction.y
+    ) return;
+
+    nextDirection = { x, y };
+  }
+
+  function update() {
+    if (!running || gameOver) return;
+
+    direction = nextDirection;
+
+    const head = {
+      x: snake[0].x + direction.x,
+      y: snake[0].y + direction.y
+    };
+
+    if (
+      head.x < 0 ||
+      head.x >= COLS ||
+      head.y < 0 ||
+      head.y >= ROWS
+    ) {
       endGame();
       return;
     }
-  }
 
-  enemies=enemies.filter(e=>e.y<530);
+    const eating =
+      food &&
+      head.x === food.x &&
+      head.y === food.y;
 
-  draw();
-  animation=requestAnimationFrame(loop);
-}
+    const bodyToCheck = eating
+      ? snake
+      : snake.slice(0, -1);
 
-window.addEventListener("keydown",e=>{
-  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))
-    e.preventDefault();
-  keys[e.key]=true;
-});
-
-window.addEventListener("keyup",e=>keys[e.key]=false);
-
-canvas.addEventListener("pointerdown",e=>{
-  pointer={x:e.clientX,y:e.clientY};
-});
-
-canvas.addEventListener("pointermove",e=>{
-  if(pointer) pointer={x:e.clientX,y:e.clientY};
-});
-
-window.addEventListener("pointerup",()=>pointer=null);
-window.addEventListener("pointercancel",()=>pointer=null);
-
-resetGame();
-
-
-/* =========================================
-   JUEGO 2: NEON EVOLUTION 4.0
-========================================= */
-
-const evoCanvas = document.getElementById("evolutionCanvas");
-const evoCtx = evoCanvas.getContext("2d");
-
-const evoScoreText = document.getElementById("evoScore");
-const evoLevelText = document.getElementById("evoLevel");
-const evoGameover = document.getElementById("evoGameover");
-const evoFinalScore = document.getElementById("evoFinalScore");
-const evoStartBtn = document.getElementById("evoStartBtn");
-
-let EW = 0;
-let EH = 0;
-let EDPR = 1;
-let evoLast = 0;
-let evoRunning = false;
-let evoGameOver = false;
-let evoAnimation = 0;
-let evoScore = 0;
-let evoGrowth = 0;
-
-const EVO_SPEED = 115;
-const EVO_SPACING = 5;
-const EVO_INITIAL_LENGTH = 22;
-const EVO_TURN_SPEED = 2.5;
-const EVO_HIT_DISTANCE = 12;
-
-let evoHead;
-let evoBody = [];
-let evoFood;
-let evoParticles = [];
-let evoDigestion = [];
-let evoStars = [];
-
-let evoPointerDown = false;
-let evoTarget = {x:0,y:0};
-let evoActivePointer = null;
-
-const evoRand = (a,b)=>Math.random()*(b-a)+a;
-const evoClamp = (v,a,b)=>Math.max(a,Math.min(b,v));
-
-function resizeEvolution() {
-  const rect = evoCanvas.getBoundingClientRect();
-  if(!rect.width || !rect.height) return;
-
-  const oldW = EW || rect.width;
-  const oldH = EH || rect.height;
-
-  EDPR = Math.min(window.devicePixelRatio || 1,2);
-  EW = rect.width;
-  EH = rect.height;
-
-  evoCanvas.width = Math.round(EW*EDPR);
-  evoCanvas.height = Math.round(EH*EDPR);
-  evoCtx.setTransform(EDPR,0,0,EDPR,0,0);
-
-  if(evoHead) {
-    const sx = EW/oldW;
-    const sy = EH/oldH;
-
-    evoHead.x *= sx;
-    evoHead.y *= sy;
-    evoTarget.x *= sx;
-    evoTarget.y *= sy;
-
-    evoBody.forEach(p=>{
-      p.x *= sx;
-      p.y *= sy;
-    });
-
-    if(evoFood) {
-      evoFood.x *= sx;
-      evoFood.y *= sy;
+    if (
+      bodyToCheck.some(part =>
+        part.x === head.x &&
+        part.y === head.y
+      )
+    ) {
+      endGame();
+      return;
     }
 
-    evoStars.forEach(s=>{
-      s.x *= sx;
-      s.y *= sy;
-    });
-  }
-}
+    snake.unshift(head);
 
-window.addEventListener("resize",resizeEvolution);
+    if (eating) {
+      score += 10;
+      level = 1 + Math.floor(score / 50);
 
-function initializeEvolution() {
-  resizeEvolution();
+      createFood();
+      createParticles(
+        head.x * CELL + CELL / 2,
+        head.y * CELL + CELL / 2
+      );
 
-  evoScore = 0;
-  evoGrowth = 0;
-  evoRunning = false;
-  evoGameOver = false;
-  evoPointerDown = false;
-  evoActivePointer = null;
-
-  evoHead = {
-    x:EW/2,
-    y:EH/2,
-    angle:-Math.PI/2
-  };
-
-  evoTarget = {
-    x:evoHead.x,
-    y:evoHead.y-100
-  };
-
-  evoBody = [];
-
-  for(let i=0;i<EVO_INITIAL_LENGTH;i++) {
-    evoBody.push({
-      x:evoHead.x,
-      y:evoHead.y+i*EVO_SPACING
-    });
+      updateHUD();
+    } else {
+      snake.pop();
+    }
   }
 
-  evoParticles = [];
-  evoDigestion = [];
-  evoStars = [];
+  function createParticles(x, y) {
+    for (let i = 0; i < 12; i++) {
+      particles.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 5,
+        vy: (Math.random() - 0.5) * 5,
+        life: 1
+      });
+    }
+  }
 
-  for(let i=0;i<65;i++) {
-    evoStars.push({
-      x:evoRand(0,EW),
-      y:evoRand(0,EH),
-      size:evoRand(.5,1.7),
-      alpha:evoRand(.15,.6)
+  function drawGrid() {
+    ctx.strokeStyle = "rgba(0,255,255,0.07)";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= W; x += CELL) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y <= H; y += CELL) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+  }
+
+  function drawFood(time) {
+    if (!food) return;
+
+    const x = food.x * CELL + CELL / 2;
+    const y = food.y * CELL + CELL / 2;
+
+    const pulse = 1 + Math.sin(time / 150) * 0.12;
+
+    ctx.save();
+
+    ctx.shadowBlur = 28;
+    ctx.shadowColor = "#00ffff";
+
+    ctx.fillStyle = "#00ffff";
+    ctx.beginPath();
+    ctx.arc(x, y, 10 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x, y, 4 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawSnake() {
+    snake.forEach((part, index) => {
+      const x = part.x * CELL;
+      const y = part.y * CELL;
+
+      ctx.save();
+
+      ctx.shadowBlur = index === 0 ? 22 : 12;
+      ctx.shadowColor = "#00ff9d";
+
+      ctx.fillStyle = index === 0
+        ? "#baffef"
+        : "#00d99b";
+
+      ctx.beginPath();
+      ctx.roundRect(
+        x + 2,
+        y + 2,
+        CELL - 4,
+        CELL - 4,
+        7
+      );
+      ctx.fill();
+
+      ctx.restore();
     });
   }
 
-  evoFood = {
-    x:EW/2+75,
-    y:EH/2-100
-  };
+  function drawParticles() {
+    particles.forEach(p => {
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = "#00ffff";
 
-  evoScoreText.textContent = "0";
-  evoLevelText.textContent = "ENERGÍA: 0 · NIVEL: 1";
-  evoGameover.style.display = "none";
-  evoStartBtn.textContent = "▶ JUGAR";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
 
-  drawEvolution(0);
-}
-
-function newEvolutionFood() {
-  const margin = 40;
-
-  evoFood = {
-    x:evoRand(margin,Math.max(margin+1,EW-margin)),
-    y:evoRand(55,Math.max(56,EH-margin))
-  };
-}
-
-function evolutionBurst(x,y) {
-  const colors = [
-    "#ff287c","#00eaff","#fff000",
-    "#9d55ff","#00ff9d","#ff862e"
-  ];
-
-  for(let i=0;i<48;i++) {
-    const a = evoRand(0,Math.PI*2);
-    const s = evoRand(50,260);
-
-    evoParticles.push({
-      x,y,
-      vx:Math.cos(a)*s,
-      vy:Math.sin(a)*s,
-      life:1,
-      size:evoRand(2,5),
-      color:colors[Math.floor(evoRand(0,colors.length))]
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.035;
     });
+
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
   }
-}
 
-function evolutionEat() {
-  evoScore++;
-  evoGrowth++;
+  function draw(time = 0) {
+    ctx.clearRect(0, 0, W, H);
 
-  evolutionBurst(evoFood.x,evoFood.y);
+    ctx.fillStyle = "#050b16";
+    ctx.fillRect(0, 0, W, H);
 
-  evoDigestion.push({
-    progress:0,
-    size:9+Math.min(evoGrowth,18)*.45,
-    color:["#ff40bd","#00eeff","#ffe44d","#9d68ff"][evoScore%4]
-  });
+    drawGrid();
+    drawFood(time);
+    drawSnake();
+    drawParticles();
 
-  newEvolutionFood();
+    if (gameOver) {
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      ctx.fillRect(0, 0, W, H);
 
-  evoScoreText.textContent = evoScore;
-  evoLevelText.textContent =
-    "ENERGÍA: "+evoScore+" · NIVEL: "+(1+Math.floor(evoScore/5));
-}
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00ffff";
+      ctx.font = "bold 36px Arial";
+      ctx.fillText("FIN DEL JUEGO", W / 2, H / 2);
 
-function evolutionLose() {
-  if(!evoRunning) return;
-
-  evoRunning = false;
-  evoGameOver = true;
-  evoPointerDown = false;
-  evoActivePointer = null;
-
-  evoFinalScore.textContent = "ENERGÍA CONSEGUIDA: "+evoScore;
-  evoGameover.style.display = "flex";
-  evoStartBtn.textContent = "▶ VOLVER A JUGAR";
-}
-
-function evolutionAngleDifference(a,b) {
-  return Math.atan2(Math.sin(b-a),Math.cos(b-a));
-}
-
-function updateEvolution(dt) {
-  if(!evoRunning) return;
-
-  if(evoPointerDown) {
-    const dx = evoTarget.x-evoHead.x;
-    const dy = evoTarget.y-evoHead.y;
-    const distance = Math.hypot(dx,dy);
-
-    if(distance>30) {
-      const desired = Math.atan2(dy,dx);
-      const difference = evolutionAngleDifference(evoHead.angle,desired);
-
-      evoHead.angle += evoClamp(
-        difference,
-        -EVO_TURN_SPEED*dt,
-        EVO_TURN_SPEED*dt
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "18px Arial";
+      ctx.fillText(
+        "ENERGÍA: " + score,
+        W / 2,
+        H / 2 + 38
       );
     }
   }
 
-  const oldX = evoHead.x;
-  const oldY = evoHead.y;
+  function frame(time) {
+    if (!running) return;
 
-  evoHead.x += Math.cos(evoHead.angle)*EVO_SPEED*dt;
-  evoHead.y += Math.sin(evoHead.angle)*EVO_SPEED*dt;
+    update();
+    draw(time);
 
-  if(
-    evoHead.x<EVO_HIT_DISTANCE ||
-    evoHead.x>EW-EVO_HIT_DISTANCE ||
-    evoHead.y<EVO_HIT_DISTANCE ||
-    evoHead.y>EH-EVO_HIT_DISTANCE
-  ) {
-    evolutionLose();
-    return;
-  }
-
-  evoBody[0].x = evoHead.x;
-  evoBody[0].y = evoHead.y;
-
-  for(let i=1;i<evoBody.length;i++) {
-    const p = evoBody[i];
-    const prev = evoBody[i-1];
-
-    const dx = prev.x-p.x;
-    const dy = prev.y-p.y;
-    const d = Math.hypot(dx,dy)||.001;
-
-    const correction = (d-EVO_SPACING)*Math.min(1,dt*35);
-
-    p.x += dx/d*correction;
-    p.y += dy/d*correction;
-  }
-
-  const wanted = EVO_INITIAL_LENGTH+evoGrowth*12;
-
-  while(evoBody.length<wanted) {
-    const p = evoBody[evoBody.length-1];
-    evoBody.push({x:p.x,y:p.y});
-  }
-
-  const moveDistance = Math.hypot(
-    evoHead.x-oldX,
-    evoHead.y-oldY
-  );
-
-  const checks = Math.max(1,Math.ceil(moveDistance/3));
-
-  for(let j=1;j<=checks;j++) {
-    const fraction = j/checks;
-    const hx = oldX+(evoHead.x-oldX)*fraction;
-    const hy = oldY+(evoHead.y-oldY)*fraction;
-
-    for(let i=10;i<evoBody.length;i++) {
-      const p = evoBody[i];
-
-      if(Math.hypot(hx-p.x,hy-p.y)<EVO_HIT_DISTANCE) {
-        evolutionLose();
-        return;
-      }
+    if (!gameOver) {
+      loopTimer = setTimeout(
+        () => requestAnimationFrame(frame),
+        Math.max(65, 150 - (level - 1) * 8)
+      );
     }
   }
 
-  if(Math.hypot(evoFood.x-evoHead.x,evoFood.y-evoHead.y)<19) {
-    evolutionEat();
-  }
+  function startGame() {
+    if (gameOver) resetGame();
 
-  for(let i=evoDigestion.length-1;i>=0;i--) {
-    evoDigestion[i].progress += dt*.8;
+    if (running) return;
 
-    if(evoDigestion[i].progress>=1) {
-      evoDigestion.splice(i,1);
+    running = true;
+
+    if (hintElement) {
+      hintElement.textContent = "¡Recoge energía!";
     }
+
+    requestAnimationFrame(frame);
   }
 
-  for(let i=evoParticles.length-1;i>=0;i--) {
-    const p = evoParticles[i];
+  function pauseGame() {
+    running = false;
+    clearTimeout(loopTimer);
+    draw();
+  }
 
-    p.x += p.vx*dt;
-    p.y += p.vy*dt;
-    p.vx *= Math.pow(.96,dt*60);
-    p.vy *= Math.pow(.96,dt*60);
-    p.vy += 35*dt;
-    p.life -= dt*1.15;
+  function endGame() {
+    running = false;
+    gameOver = true;
+    clearTimeout(loopTimer);
 
-    if(p.life<=0) {
-      evoParticles.splice(i,1);
+    if (hintElement) {
+      hintElement.textContent =
+        "Fin del juego. Pulsa Reiniciar para volver a jugar.";
     }
-  }
-}
 
-function drawEvolutionBackground(t) {
-  evoCtx.fillStyle = "#03050c";
-  evoCtx.fillRect(0,0,EW,EH);
-
-  evoCtx.strokeStyle = "rgba(0,230,255,.035)";
-  evoCtx.lineWidth = 1;
-
-  for(let x=0;x<EW;x+=45) {
-    evoCtx.beginPath();
-    evoCtx.moveTo(x,0);
-    evoCtx.lineTo(x,EH);
-    evoCtx.stroke();
-  }
-
-  for(let y=0;y<EH;y+=45) {
-    evoCtx.beginPath();
-    evoCtx.moveTo(0,y);
-    evoCtx.lineTo(EW,y);
-    evoCtx.stroke();
-  }
-
-  for(const s of evoStars) {
-    evoCtx.globalAlpha = s.alpha*(.7+.3*Math.sin(t/700+s.x));
-    evoCtx.fillStyle = "#a8eaff";
-    evoCtx.beginPath();
-    evoCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
-    evoCtx.fill();
-  }
-
-  evoCtx.globalAlpha = 1;
-}
-
-function drawEvolutionFood(t) {
-  const pulse = 1+Math.sin(t/180)*.12;
-
-  evoCtx.save();
-  evoCtx.translate(evoFood.x,evoFood.y);
-  evoCtx.scale(pulse,pulse);
-  evoCtx.shadowColor = "#ff38d5";
-  evoCtx.shadowBlur = 30;
-
-  const g = evoCtx.createRadialGradient(-5,-5,1,0,0,18);
-  g.addColorStop(0,"#fff");
-  g.addColorStop(.35,"#ff9af0");
-  g.addColorStop(1,"#b900ff");
-
-  evoCtx.fillStyle = g;
-  evoCtx.beginPath();
-  evoCtx.arc(0,0,13,0,Math.PI*2);
-  evoCtx.fill();
-
-  evoCtx.strokeStyle = "#ffb9fa";
-  evoCtx.lineWidth = 2;
-  evoCtx.beginPath();
-  evoCtx.arc(0,0,20,0,Math.PI*2);
-  evoCtx.stroke();
-
-  evoCtx.restore();
-}
-
-function drawEvolutionBody() {
-  const radius = 3.5+Math.min(evoGrowth,25)*.24;
-
-  evoCtx.save();
-  evoCtx.lineCap = "round";
-  evoCtx.lineJoin = "round";
-
-  evoCtx.beginPath();
-
-  for(let i=0;i<evoBody.length;i+=2) {
-    const p = evoBody[i];
-
-    if(i===0) evoCtx.moveTo(p.x,p.y);
-    else evoCtx.lineTo(p.x,p.y);
-  }
-
-  evoCtx.strokeStyle = "rgba(0,0,0,.5)";
-  evoCtx.lineWidth = radius*2+5;
-  evoCtx.stroke();
-
-  const g = evoCtx.createLinearGradient(
-    evoHead.x,evoHead.y,
-    evoBody[evoBody.length-1].x,
-    evoBody[evoBody.length-1].y
-  );
-
-  g.addColorStop(0,"#c3fff6");
-  g.addColorStop(.3,"#00e7c1");
-  g.addColorStop(.7,"#007cbd");
-  g.addColorStop(1,"#182a72");
-
-  evoCtx.strokeStyle = g;
-  evoCtx.lineWidth = radius*2;
-  evoCtx.shadowColor = "#00ffc8";
-  evoCtx.shadowBlur = 16;
-  evoCtx.stroke();
-
-  evoCtx.strokeStyle = "rgba(255,255,255,.25)";
-  evoCtx.lineWidth = 1.5;
-  evoCtx.shadowBlur = 0;
-  evoCtx.stroke();
-
-  for(const d of evoDigestion) {
-    const i = Math.floor(2+d.progress*(evoBody.length*.7));
-    const p = evoBody[Math.min(i,evoBody.length-1)];
-    const r = d.size*Math.sin(Math.PI*d.progress);
-
-    if(r>0) {
-      evoCtx.fillStyle = d.color;
-      evoCtx.shadowColor = d.color;
-      evoCtx.shadowBlur = 22;
-      evoCtx.beginPath();
-      evoCtx.arc(p.x,p.y,radius+r,0,Math.PI*2);
-      evoCtx.fill();
-
-      evoCtx.fillStyle = "#fff";
-      evoCtx.beginPath();
-      evoCtx.arc(p.x,p.y,r*.45,0,Math.PI*2);
-      evoCtx.fill();
+    if (overlay) {
+      overlay.style.display = "flex";
     }
+
+    draw();
   }
 
-  evoCtx.restore();
-}
-
-function drawEvolutionHead() {
-  const r = 7+Math.min(evoGrowth,25)*.2;
-
-  evoCtx.save();
-  evoCtx.translate(evoHead.x,evoHead.y);
-  evoCtx.rotate(evoHead.angle);
-  evoCtx.shadowColor = "#00ffe0";
-  evoCtx.shadowBlur = 24;
-
-  const g = evoCtx.createRadialGradient(-4,-4,1,0,0,r+4);
-  g.addColorStop(0,"#eaffff");
-  g.addColorStop(.4,"#00ffd0");
-  g.addColorStop(1,"#008caa");
-
-  evoCtx.fillStyle = g;
-  evoCtx.beginPath();
-  evoCtx.ellipse(0,0,r+4,r,0,0,Math.PI*2);
-  evoCtx.fill();
-
-  for(const side of [-1,1]) {
-    evoCtx.fillStyle = "#07121b";
-    evoCtx.beginPath();
-    evoCtx.arc(4,side*4,2.5,0,Math.PI*2);
-    evoCtx.fill();
-
-    evoCtx.fillStyle = "#fff";
-    evoCtx.beginPath();
-    evoCtx.arc(5,side*4-1,1,0,Math.PI*2);
-    evoCtx.fill();
+  function restartGame() {
+    clearTimeout(loopTimer);
+    resetGame();
+    startGame();
   }
 
-  evoCtx.restore();
-}
-
-function drawEvolutionDigestion() {
-  for(const d of evoDigestion) {
-    const i = Math.floor(2+d.progress*(evoBody.length*.7));
-    const p = evoBody[Math.min(i,evoBody.length-1)];
-
-    if(!p) continue;
-
-    evoCtx.globalAlpha = 1-d.progress;
-    evoCtx.fillStyle = d.color;
-    evoCtx.shadowColor = d.color;
-    evoCtx.shadowBlur = 18;
-    evoCtx.beginPath();
-    evoCtx.arc(p.x,p.y,3,0,Math.PI*2);
-    evoCtx.fill();
+  function findButton(words) {
+    return [...document.querySelectorAll("button")]
+      .find(button =>
+        words.some(word =>
+          button.textContent.toLowerCase().includes(word)
+        )
+      );
   }
 
-  evoCtx.globalAlpha = 1;
-  evoCtx.shadowBlur = 0;
-}
+  const startButton = findButton(["jugar", "iniciar"]);
+  const pauseButton = findButton(["pausar", "pausa"]);
+  const restartButton = findButton(["reiniciar", "reinicio"]);
 
-function drawEvolutionParticles() {
-  for(const p of evoParticles) {
-    evoCtx.globalAlpha = Math.max(0,p.life);
-    evoCtx.fillStyle = p.color;
-    evoCtx.shadowColor = p.color;
-    evoCtx.shadowBlur = 13;
-    evoCtx.beginPath();
-    evoCtx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
-    evoCtx.fill();
+  if (startButton) {
+    startButton.addEventListener("click", startGame);
   }
 
-  evoCtx.globalAlpha = 1;
-  evoCtx.shadowBlur = 0;
-}
-
-function drawEvolution(t) {
-  if(!EW || !EH) return;
-
-  drawEvolutionBackground(t);
-  drawEvolutionFood(t);
-  drawEvolutionBody();
-  drawEvolutionDigestion();
-  drawEvolutionHead();
-  drawEvolutionParticles();
-}
-
-function evolutionLoop(now) {
-  if(!evoRunning) return;
-
-  let elapsed = Math.min((now-evoLast)/1000||0,.05);
-  evoLast = now;
-
-  const steps = Math.max(1,Math.ceil(elapsed/(1/120)));
-  const dt = elapsed/steps;
-
-  for(let i=0;i<steps && evoRunning;i++) {
-    updateEvolution(dt);
+  if (pauseButton) {
+    pauseButton.addEventListener("click", pauseGame);
   }
 
-  drawEvolution(now);
-
-  if(evoRunning) {
-    evoAnimation = requestAnimationFrame(evolutionLoop);
-  }
-}
-
-function startEvolution() {
-  if(evoRunning) return;
-
-  if(evoGameOver) {
-    initializeEvolution();
+  if (restartButton) {
+    restartButton.addEventListener("click", restartGame);
   }
 
-  evoRunning = true;
-  evoGameOver = false;
-  evoGameover.style.display = "none";
-  evoStartBtn.textContent = "▶ EN JUEGO";
+  document.addEventListener("keydown", event => {
+    const keys = {
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      w: [0, -1],
+      s: [0, 1],
+      a: [-1, 0],
+      d: [1, 0]
+    };
 
-  evoLast = performance.now();
-  cancelAnimationFrame(evoAnimation);
-  evoAnimation = requestAnimationFrame(evolutionLoop);
-}
+    if (keys[event.key]) {
+      event.preventDefault();
+      changeDirection(...keys[event.key]);
+    }
+  });
 
-function pauseEvolution() {
-  if(!evoRunning) return;
+  canvas.addEventListener("touchstart", event => {
+    const touch = event.touches[0];
 
-  evoRunning = false;
-  evoPointerDown = false;
-  evoActivePointer = null;
+    lastTouch = {
+      x: touch.clientX,
+      y: touch.clientY
+    };
+  }, { passive: true });
 
-  cancelAnimationFrame(evoAnimation);
-  evoStartBtn.textContent = "▶ CONTINUAR";
+  canvas.addEventListener("touchend", event => {
+    if (!lastTouch) return;
 
-  drawEvolution(performance.now());
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - lastTouch.x;
+    const dy = touch.clientY - lastTouch.y;
 
-  evoCtx.fillStyle = "#0009";
-  evoCtx.fillRect(0,0,EW,EH);
-  evoCtx.textAlign = "center";
-  evoCtx.fillStyle = "#83fff0";
-  evoCtx.shadowColor = "#00ffe0";
-  evoCtx.shadowBlur = 18;
-  evoCtx.font = "bold 30px Arial";
-  evoCtx.fillText("PAUSADO",EW/2,EH/2);
-  evoCtx.shadowBlur = 0;
-}
+    if (Math.abs(dx) > Math.abs(dy)) {
+      changeDirection(dx > 0 ? 1 : -1, 0);
+    } else {
+      changeDirection(0, dy > 0 ? 1 : -1);
+    }
 
-function restartEvolution() {
-  cancelAnimationFrame(evoAnimation);
-  initializeEvolution();
-}
+    lastTouch = null;
+  }, { passive: true });
 
-evoCanvas.addEventListener("pointerdown",e=>{
-  if(!evoRunning) return;
+  // Funciones disponibles para los botones originales.
+  window.startEvolution = startGame;
+  window.pauseEvolution = pauseGame;
+  window.restartEvolution = restartGame;
+  window.startEvolutionGame = startGame;
+  window.pauseEvolutionGame = pauseGame;
+  window.restartEvolutionGame = restartGame;
 
-  e.preventDefault();
+  resetGame();
+})();
 
-  evoActivePointer = e.pointerId;
-  evoPointerDown = true;
-  evoTarget.x = e.clientX-evoCanvas.getBoundingClientRect().left;
-  evoTarget.y = e.clientY-evoCanvas.getBoundingClientRect().top;
-
-  try {
-    evoCanvas.setPointerCapture(e.pointerId);
-  } catch(err) {}
-});
-
-evoCanvas.addEventListener("pointermove",e=>{
-  if(!evoRunning || !evoPointerDown || e.pointerId!==evoActivePointer) return;
-
-  e.preventDefault();
-
-  const rect = evoCanvas.getBoundingClientRect();
-  evoTarget.x = e.clientX-rect.left;
-  evoTarget.y = e.clientY-rect.top;
-});
-
-function releaseEvolutionPointer(e) {
-  if(e.pointerId!==evoActivePointer) return;
-
-  evoPointerDown = false;
-  evoActivePointer = null;
-}
-
-evoCanvas.addEventListener("pointerup",releaseEvolutionPointer);
-evoCanvas.addEventListener("pointercancel",releaseEvolutionPointer);
-
-evoCanvas.addEventListener("lostpointercapture",()=>{
-  evoPointerDown = false;
-  evoActivePointer = null;
-});
-
-initializeEvolution();
-
-</script>
-
-</body>
-</html>
