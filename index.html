@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>PIXEL WORLD | Arcade</title>
+
+<style>
+:root {
+  --bg:#080817;
+  --panel:#111126;
+  --cyan:#00f5ff;
+  --purple:#a855f7;
+  --pink:#ff28a8;
+  --text:#f4f4ff;
+  --muted:#9696b8;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 50% 0%,#201044 0%,transparent 45%),var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 6%;
+  background:#080817ef;
+  border-bottom:1px solid #29294b;
+  backdrop-filter:blur(15px);
+}
+.logo {
+  font-size:21px;font-weight:900;letter-spacing:2px;
+  color:white;text-shadow:0 0 12px var(--cyan);
+}
+.logo span {color:var(--cyan)}
+nav {display:flex;gap:20px}
+nav a {color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover {color:var(--cyan)}
+.hero {
+  min-height:370px;padding:75px 20px 55px;
+  text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.tag {
+  color:var(--cyan);font-size:11px;letter-spacing:4px;
+  border:1px solid #00f5ff66;border-radius:30px;padding:8px 16px;
+}
+.hero h1 {
+  font-size:clamp(42px,9vw,76px);
+  margin:22px 0 10px;font-weight:1000;letter-spacing:-3px;
+  text-shadow:0 0 12px #00f5ff88,0 0 35px #a855f788;
+}
+.hero h1 span {color:var(--cyan)}
+.hero p {color:var(--muted);max-width:500px;line-height:1.6}
+.btn {
+  border:0;border-radius:9px;padding:14px 22px;
+  background:linear-gradient(100deg,var(--cyan),#8b5cf6);
+  color:#070716;font-weight:900;cursor:pointer;
+  box-shadow:0 0 20px #00f5ff33;
+}
+.btn:hover {filter:brightness(1.15);transform:translateY(-2px)}
+section {padding:35px 6%;scroll-margin-top:75px}
+.section-title {font-size:25px;margin:0 0 8px}
+.section-sub {color:var(--muted);font-size:13px;margin-bottom:25px}
+.games {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.game-card {
+  background:linear-gradient(145deg,#191933,#101020);
+  border:1px solid #34345a;border-radius:16px;overflow:hidden;
+  transition:.2s;
+}
+.game-card:hover {
+  transform:translateY(-5px);border-color:var(--cyan);
+  box-shadow:0 0 25px #00f5ff22;
+}
+.game-art {
+  height:150px;display:grid;place-items:center;font-size:62px;
+  background:radial-gradient(circle,#3b176b,#101020 70%);
+}
+.game-info {padding:18px}
+.game-info h3 {margin:0 0 8px}
+.game-info p {color:var(--muted);font-size:13px;line-height:1.5}
+.game-info button {width:100%;margin-top:8px}
+.label {
+  display:inline-block;color:var(--cyan);font-size:10px;
+  letter-spacing:2px;margin-bottom:10px;
+}
+#arcade {padding-top:45px}
+.game-box {
+  max-width:760px;margin:auto;padding:15px;
+  background:#101020;border:1px solid #38385e;
+  border-radius:18px;box-shadow:0 0 35px #a855f722;
+}
+.game-top {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:5px 3px 14px;
+}
+.score {color:var(--cyan);font-weight:bold}
+canvas {
+  width:100%;display:block;aspect-ratio:16/10;
+  background:#070713;border:1px solid #29294c;
+  border-radius:10px;touch-action:none;
+}
+.game-controls {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:13px;
+}
+.game-controls button {
+  background:#222244;color:white;border:1px solid #55558a;
+  padding:12px 20px;border-radius:9px;cursor:pointer;
+}
+.game-controls .start {background:var(--cyan);color:#080817;font-weight:bold}
+.help {text-align:center;color:var(--muted);font-size:12px;margin:12px 0 2px}
+.feedback {
+  max-width:650px;margin:auto;background:var(--panel);
+  border:1px solid #333354;border-radius:15px;padding:23px;
+}
+.feedback p {color:var(--muted);font-size:14px;line-height:1.6}
+.feedback textarea {
+  width:100%;min-height:100px;resize:vertical;
+  border:1px solid #41416a;background:#080817;color:white;
+  border-radius:9px;padding:13px;font:inherit;
+}
+.feedback button {margin-top:12px}
+footer {
+  text-align:center;padding:30px 15px;color:#777796;
+  border-top:1px solid #282844;font-size:12px;
+}
+@media(max-width:520px) {
+  header {padding:14px 5%}
+  nav {gap:12px}
+  nav a {font-size:11px}
+  .logo {font-size:17px}
+  section {padding-left:5%;padding-right:5%}
+  .hero {min-height:330px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">PIXEL <span>WORLD</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#arcade">Arcade</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="tag">UN UNIVERSO DE JUEGOS</div>
+    <h1>PIXEL <span>WORLD</span></h1>
+    <p>Entra, juega y descubre nuevos mundos. Tus videojuegos favoritos directamente desde el navegador.</p>
+    <button class="btn" onclick="document.querySelector('#juegos').scrollIntoView()">
+      EXPLORAR JUEGOS
+    </button>
+  </div>
+
+  <section id="juegos">
+    <h2 class="section-title">Sala de juegos</h2>
+    <p class="section-sub">Nuestros primeros juegos arcade.</p>
+
+    <div class="games">
+      <article class="game-card">
+        <div class="game-art">🚀</div>
+        <div class="game-info">
+          <span class="label">ARCADE · DISPONIBLE</span>
+          <h3>Neon Collector</h3>
+          <p>Recoge energía, esquiva obstáculos y consigue la máxima puntuación.</p>
+          <button class="btn" onclick="document.querySelector('#arcade').scrollIntoView()">
+            JUGAR AHORA
+          </button>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art">🌀</div>
+        <div class="game-info">
+          <span class="label">PRÓXIMAMENTE</span>
+          <h3>Pixel Runner</h3>
+          <p>Prepárate para correr por un mundo lleno de desafíos.</p>
+          <button class="btn" onclick="comingSoon()">PRÓXIMAMENTE</button>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art">👾</div>
+        <div class="game-info">
+          <span class="label">PRÓXIMAMENTE</span>
+          <h3>Space Attack</h3>
+          <p>Un universo arcade lleno de retos y sorpresas.</p>
+          <button class="btn" onclick="comingSoon()">PRÓXIMAMENTE</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="arcade">
+    <h2 class="section-title">Neon Collector</h2>
+    <p class="section-sub">Tu primera aventura en PIXEL WORLD.</p>
+
+    <div class="game-box">
+      <div class="game-top">
+        <strong>🚀 NEON COLLECTOR</strong>
+        <div class="score">PUNTOS: <span id="score">0</span></div>
+      </div>
+      <canvas id="game" width="800" height="500"></canvas>
+      <div class="game-controls">
+        <button class="start" id="startBtn" onclick="startGame()">▶ JUGAR</button>
+        <button onclick="pauseGame()">Ⅱ PAUSAR</button>
+        <button onclick="resetGame()">↻ REINICIAR</button>
+      </div>
+      <p class="help">Mueve tu nave con el dedo o con las flechas del teclado.</p>
+    </div>
+  </section>
+
+  <section id="sugerencias">
+    <h2 class="section-title">Tu opinión importa</h2>
+    <p class="section-sub">Ayúdanos a mejorar PIXEL WORLD.</p>
+    <div class="feedback">
+      <h3>¿Qué juego te gustaría ver?</h3>
+      <p>Escribe una idea o sugerencia. Esta versión es una demostración: todavía no envía ni publica mensajes.</p>
+      <textarea id="suggestion" maxlength="300" placeholder="Escribe una sugerencia sin incluir datos personales..."></textarea>
+      <button class="btn" onclick="sendSuggestion()">ENVIAR SUGERENCIA</button>
+      <p id="feedbackMessage" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>PIXEL WORLD © 2026 · JUEGA A TU MANERA</footer>
+
+<script>
+function comingSoon() {
+  alert("¡Este juego llegará próximamente a PIXEL WORLD!");
+}
+
+function sendSuggestion() {
+  const field = document.getElementById("suggestion");
+  const message = document.getElementById("feedbackMessage");
+
+  if (!field.value.trim()) {
+    message.textContent = "Escribe una idea primero.";
+    return;
+  }
+
+  message.textContent =
+    "¡Gracias por tu idea! El envío de sugerencias estará disponible próximamente.";
+  field.value = "";
+}
+
+// NEON COLLECTOR
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const scoreText = document.getElementById("score");
+
+let player = {x:400,y:420,r:17};
+let coins = [];
+let enemies = [];
+let score = 0;
+let running = false;
+let gameOver = false;
+let animation;
+let frame = 0;
+let keys = {};
+let pointer = null;
+
+function newCoin() {
+  return {
+    x:25 + Math.random()*750,
+    y:-20,
+    r:9,
+    speed:2 + Math.random()*2
+  };
+}
+
+function newEnemy() {
+  return {
+    x:25 + Math.random()*750,
+    y:-30,
+    w:25 + Math.random()*25,
+    h:25 + Math.random()*25,
+    speed:2 + Math.random()*2
+  };
+}
+
+function resetGame() {
+  cancelAnimationFrame(animation);
+  player = {x:400,y:420,r:17};
+  coins = [];
+  enemies = [];
+  score = 0;
+  frame = 0;
+  running = false;
+  gameOver = false;
+  scoreText.textContent = score;
+  draw();
+  document.getElementById("startBtn").textContent = "▶ JUGAR";
+}
+
+function startGame() {
+  if (running) return;
+  if (gameOver) resetGame();
+  running = true;
+  document.getElementById("startBtn").textContent = "▶ EN JUEGO";
+  loop();
+}
+
+function pauseGame() {
+  if (!running) return;
+  running = false;
+  cancelAnimationFrame(animation);
+  document.getElementById("startBtn").textContent = "▶ CONTINUAR";
+  draw();
+  centerText("PAUSADO", "Pulsa CONTINUAR para volver");
+}
+
+function endGame() {
+  running = false;
+  gameOver = true;
+  cancelAnimationFrame(animation);
+  document.getElementById("startBtn").textContent = "▶ VOLVER A JUGAR";
+  draw();
+  centerText("¡FIN DEL JUEGO!", "Puntuación: " + score);
+}
+
+function centerText(title, subtitle) {
+  ctx.fillStyle = "#080817bb";
+  ctx.fillRect(0,0,800,500);
+  ctx.textAlign = "center";
+  ctx.shadowBlur = 18;
+  ctx.shadowColor = "#00f5ff";
+  ctx.fillStyle = "#00f5ff";
+  ctx.font = "bold 38px Arial";
+  ctx.fillText(title,400,235);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "white";
+  ctx.font = "18px Arial";
+  ctx.fillText(subtitle,400,275);
+}
+
+function draw() {
+  ctx.clearRect(0,0,800,500);
+
+  ctx.fillStyle = "#ffffff";
+  for(let i=0;i<55;i++) {
+    const x=(i*137)%800;
+    const y=(i*83)%500;
+    ctx.globalAlpha=0.25+(i%4)*0.15;
+    ctx.fillRect(x,y,2,2);
+  }
+  ctx.globalAlpha=1;
+
+  for(const c of coins) {
+    ctx.shadowBlur=18;
+    ctx.shadowColor="#00f5ff";
+    ctx.fillStyle="#00f5ff";
+    ctx.beginPath();
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  for(const e of enemies) {
+    ctx.shadowBlur=15;
+    ctx.shadowColor="#ff286b";
+    ctx.fillStyle="#ff286b";
+    ctx.fillRect(e.x,e.y,e.w,e.h);
+  }
+
+  ctx.shadowBlur=25;
+  ctx.shadowColor="#b34cff";
+  ctx.fillStyle="#b34cff";
+  ctx.beginPath();
+  ctx.moveTo(player.x,player.y-22);
+  ctx.lineTo(player.x-19,player.y+17);
+  ctx.lineTo(player.x,player.y+9);
+  ctx.lineTo(player.x+19,player.y+17);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur=0;
+}
+
+function loop() {
+  if(!running) return;
+  frame++;
+
+  const speed=5;
+  if(keys.ArrowLeft || keys.a) player.x-=speed;
+  if(keys.ArrowRight || keys.d) player.x+=speed;
+  if(keys.ArrowUp || keys.w) player.y-=speed;
+  if(keys.ArrowDown || keys.s) player.y+=speed;
+
+  if(pointer) {
+    const rect=canvas.getBoundingClientRect();
+    const targetX=(pointer.x-rect.left)*800/rect.width;
+    const targetY=(pointer.y-rect.top)*500/rect.height;
+    player.x+=(targetX-player.x)*0.12;
+    player.y+=(targetY-player.y)*0.12;
+  }
+
+  player.x=Math.max(20,Math.min(780,player.x));
+  player.y=Math.max(25,Math.min(475,player.y));
+
+  if(frame%48===0) coins.push(newCoin());
+  if(frame%85===0) enemies.push(newEnemy());
+
+  for(const c of coins) c.y+=c.speed;
+  for(const e of enemies) e.y+=e.speed;
+
+  coins=coins.filter(c=>{
+    const d=Math.hypot(player.x-c.x,player.y-c.y);
+    if(d<player.r+c.r) {
+      score+=10;
+      scoreText.textContent=score;
+      return false;
+    }
+    return c.y<530;
+  });
+
+  for(const e of enemies) {
+    const hit =
+      player.x+12>e.x &&
+      player.x-12<e.x+e.w &&
+      player.y+12>e.y &&
+      player.y-12<e.y+e.h;
+
+    if(hit) {
+      endGame();
+      return;
+    }
+  }
+
+  enemies=enemies.filter(e=>e.y<530);
+  draw();
+  animation=requestAnimationFrame(loop);
+}
+
+window.addEventListener("keydown",e=>{
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))
+    e.preventDefault();
+  keys[e.key]=true;
+});
+window.addEventListener("keyup",e=>keys[e.key]=false);
+
+canvas.addEventListener("pointerdown",e=>{
+  pointer={x:e.clientX,y:e.clientY};
+});
+canvas.addEventListener("pointermove",e=>{
+  if(pointer) pointer={x:e.clientX,y:e.clientY};
+});
+window.addEventListener("pointerup",()=>pointer=null);
+window.addEventListener("pointercancel",()=>pointer=null);
+
+resetGame();
+</script>
+</body>
+</html>
