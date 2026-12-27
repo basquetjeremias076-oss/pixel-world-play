@@ -1,9 +1,10 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#080817">
 <title>PIXEL WORLD | Arcade</title>
 
@@ -21,7 +22,9 @@
 html {scroll-behavior:smooth}
 body {
   margin:0;
-  background:radial-gradient(ellipse at 50% 0%,#201044 0%,transparent 45%),var(--bg);
+  background:
+    radial-gradient(ellipse at 50% 0%,#201044 0%,transparent 45%),
+    var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
@@ -39,7 +42,9 @@ header {
 }
 .logo span {color:var(--cyan)}
 nav {display:flex;gap:20px}
-nav a {color:var(--muted);text-decoration:none;font-size:13px}
+nav a {
+  color:var(--muted);text-decoration:none;font-size:13px;
+}
 nav a:hover {color:var(--cyan)}
 .hero {
   min-height:370px;padding:75px 20px 55px;
@@ -48,11 +53,13 @@ nav a:hover {color:var(--cyan)}
 }
 .tag {
   color:var(--cyan);font-size:11px;letter-spacing:4px;
-  border:1px solid #00f5ff66;border-radius:30px;padding:8px 16px;
+  border:1px solid #00f5ff66;border-radius:30px;
+  padding:8px 16px;
 }
 .hero h1 {
   font-size:clamp(42px,9vw,76px);
-  margin:22px 0 10px;font-weight:1000;letter-spacing:-3px;
+  margin:22px 0 10px;font-weight:1000;
+  letter-spacing:-3px;
   text-shadow:0 0 12px #00f5ff88,0 0 35px #a855f788;
 }
 .hero h1 span {color:var(--cyan)}
@@ -81,7 +88,8 @@ section {padding:35px 6%;scroll-margin-top:75px}
   box-shadow:0 0 25px #00f5ff22;
 }
 .game-art {
-  height:150px;display:grid;place-items:center;font-size:62px;
+  height:150px;display:grid;place-items:center;
+  font-size:62px;
   background:radial-gradient(circle,#3b176b,#101020 70%);
 }
 .game-info {padding:18px}
@@ -92,7 +100,6 @@ section {padding:35px 6%;scroll-margin-top:75px}
   display:inline-block;color:var(--cyan);font-size:10px;
   letter-spacing:2px;margin-bottom:10px;
 }
-#arcade {padding-top:45px}
 .game-box {
   max-width:760px;margin:auto;padding:15px;
   background:#101020;border:1px solid #38385e;
@@ -116,8 +123,85 @@ canvas {
   background:#222244;color:white;border:1px solid #55558a;
   padding:12px 20px;border-radius:9px;cursor:pointer;
 }
-.game-controls .start {background:var(--cyan);color:#080817;font-weight:bold}
+.game-controls .start {
+  background:var(--cyan);color:#080817;font-weight:bold;
+}
 .help {text-align:center;color:var(--muted);font-size:12px;margin:12px 0 2px}
+
+/* NEON EVOLUTION */
+#evolutionCanvas {
+  height:min(65vh,620px);
+  min-height:300px;
+  aspect-ratio:16/10;
+  background:#03050c;
+}
+.evolution-stage {
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+}
+.evo-hud {
+  position:absolute;
+  top:13px;
+  left:0;
+  width:100%;
+  text-align:center;
+  pointer-events:none;
+  z-index:2;
+}
+.evo-hud h3 {
+  margin:0;
+  font-size:19px;
+  letter-spacing:3px;
+  color:#83fff0;
+  text-shadow:0 0 15px #00ffe0;
+}
+.evo-score {
+  margin-top:8px;
+  color:white;
+  font-size:13px;
+  text-shadow:0 0 8px #00eaff;
+}
+.evo-hint {
+  position:absolute;
+  bottom:12px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#9aabba;
+  font-size:10px;
+  pointer-events:none;
+  z-index:2;
+  text-shadow:0 0 5px #000;
+}
+.evo-gameover {
+  display:none;
+  position:absolute;
+  inset:0;
+  background:#000c;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  text-align:center;
+  z-index:4;
+}
+.evo-gameover h2 {
+  font-size:32px;
+  color:#ff397e;
+  text-shadow:0 0 20px #ff0066;
+  margin-bottom:12px;
+}
+.evo-gameover p {margin:0 0 20px}
+.evo-gameover button {
+  background:#00eac0;
+  border:0;
+  border-radius:12px;
+  padding:14px 23px;
+  color:#001a19;
+  font-size:14px;
+  font-weight:bold;
+}
 .feedback {
   max-width:650px;margin:auto;background:var(--panel);
   border:1px solid #333354;border-radius:15px;padding:23px;
@@ -140,11 +224,14 @@ footer {
   .logo {font-size:17px}
   section {padding-left:5%;padding-right:5%}
   .hero {min-height:330px}
+  .game-box {padding:10px}
+  .game-top {font-size:13px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">PIXEL <span>WORLD</span></div>
   <nav>
@@ -166,9 +253,10 @@ footer {
 
   <section id="juegos">
     <h2 class="section-title">Sala de juegos</h2>
-    <p class="section-sub">Nuestros primeros juegos arcade.</p>
+    <p class="section-sub">Elige tu próxima aventura arcade.</p>
 
     <div class="games">
+
       <article class="game-card">
         <div class="game-art">🚀</div>
         <div class="game-info">
@@ -176,6 +264,18 @@ footer {
           <h3>Neon Collector</h3>
           <p>Recoge energía, esquiva obstáculos y consigue la máxima puntuación.</p>
           <button class="btn" onclick="document.querySelector('#arcade').scrollIntoView()">
+            JUGAR AHORA
+          </button>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art">🐍</div>
+        <div class="game-info">
+          <span class="label">ARCADE · DISPONIBLE</span>
+          <h3>Neon Evolution</h3>
+          <p>Controla una serpiente de energía, recoge núcleos y evoluciona.</p>
+          <button class="btn" onclick="document.querySelector('#evolution').scrollIntoView()">
             JUGAR AHORA
           </button>
         </div>
@@ -200,9 +300,11 @@ footer {
           <button class="btn" onclick="comingSoon()">PRÓXIMAMENTE</button>
         </div>
       </article>
+
     </div>
   </section>
 
+  <!-- JUEGO 1: NEON COLLECTOR -->
   <section id="arcade">
     <h2 class="section-title">Neon Collector</h2>
     <p class="section-sub">Tu primera aventura en PIXEL WORLD.</p>
@@ -212,13 +314,55 @@ footer {
         <strong>🚀 NEON COLLECTOR</strong>
         <div class="score">PUNTOS: <span id="score">0</span></div>
       </div>
+
       <canvas id="game" width="800" height="500"></canvas>
+
       <div class="game-controls">
         <button class="start" id="startBtn" onclick="startGame()">▶ JUGAR</button>
         <button onclick="pauseGame()">Ⅱ PAUSAR</button>
         <button onclick="resetGame()">↻ REINICIAR</button>
       </div>
       <p class="help">Mueve tu nave con el dedo o con las flechas del teclado.</p>
+    </div>
+  </section>
+
+  <!-- JUEGO 2: NEON EVOLUTION -->
+  <section id="evolution">
+    <h2 class="section-title">Neon Evolution</h2>
+    <p class="section-sub">Una serpiente de energía que evoluciona con cada núcleo.</p>
+
+    <div class="game-box">
+      <div class="game-top">
+        <strong>🐍 NEON EVOLUTION 4.0</strong>
+        <div class="score">ENERGÍA: <span id="evoScore">0</span></div>
+      </div>
+
+      <div class="evolution-stage">
+        <div class="evo-hud">
+          <h3>NEON EVOLUTION</h3>
+          <div class="evo-score" id="evoLevel">ENERGÍA: 0 · NIVEL: 1</div>
+        </div>
+
+        <canvas id="evolutionCanvas"></canvas>
+
+        <div class="evo-hint">
+          MANTÉN EL DEDO EN LA DIRECCIÓN QUE QUIERAS IR
+        </div>
+
+        <div class="evo-gameover" id="evoGameover">
+          <h2>GAME OVER</h2>
+          <p id="evoFinalScore"></p>
+          <button onclick="restartEvolution()">VOLVER A JUGAR</button>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button class="start" id="evoStartBtn" onclick="startEvolution()">▶ JUGAR</button>
+        <button onclick="pauseEvolution()">Ⅱ PAUSAR</button>
+        <button onclick="restartEvolution()">↻ REINICIAR</button>
+      </div>
+
+      <p class="help">Guía la serpiente con tu dedo. Evita las paredes y tu propio cuerpo.</p>
     </div>
   </section>
 
@@ -235,7 +379,9 @@ footer {
   </section>
 </main>
 
-<footer>PIXEL WORLD © 2026 · JUEGA A TU MANERA</footer>
+<footer>
+  PIXEL WORLD © 2026 · JUEGA A TU MANERA
+</footer>
 
 <script>
 function comingSoon() {
@@ -256,7 +402,10 @@ function sendSuggestion() {
   field.value = "";
 }
 
-// NEON COLLECTOR
+/* =========================================
+   JUEGO 1: NEON COLLECTOR
+========================================= */
+
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const scoreText = document.getElementById("score");
@@ -300,6 +449,7 @@ function resetGame() {
   frame = 0;
   running = false;
   gameOver = false;
+  pointer = null;
   scoreText.textContent = score;
   draw();
   document.getElementById("startBtn").textContent = "▶ JUGAR";
@@ -384,6 +534,7 @@ function draw() {
   ctx.lineTo(player.x+19,player.y+17);
   ctx.closePath();
   ctx.fill();
+
   ctx.shadowBlur=0;
 }
 
@@ -438,6 +589,7 @@ function loop() {
   }
 
   enemies=enemies.filter(e=>e.y<530);
+
   draw();
   animation=requestAnimationFrame(loop);
 }
@@ -447,18 +599,654 @@ window.addEventListener("keydown",e=>{
     e.preventDefault();
   keys[e.key]=true;
 });
+
 window.addEventListener("keyup",e=>keys[e.key]=false);
 
 canvas.addEventListener("pointerdown",e=>{
   pointer={x:e.clientX,y:e.clientY};
 });
+
 canvas.addEventListener("pointermove",e=>{
   if(pointer) pointer={x:e.clientX,y:e.clientY};
 });
+
 window.addEventListener("pointerup",()=>pointer=null);
 window.addEventListener("pointercancel",()=>pointer=null);
 
 resetGame();
+
+
+/* =========================================
+   JUEGO 2: NEON EVOLUTION 4.0
+========================================= */
+
+const evoCanvas = document.getElementById("evolutionCanvas");
+const evoCtx = evoCanvas.getContext("2d");
+
+const evoScoreText = document.getElementById("evoScore");
+const evoLevelText = document.getElementById("evoLevel");
+const evoGameover = document.getElementById("evoGameover");
+const evoFinalScore = document.getElementById("evoFinalScore");
+const evoStartBtn = document.getElementById("evoStartBtn");
+
+let EW = 0;
+let EH = 0;
+let EDPR = 1;
+let evoLast = 0;
+let evoRunning = false;
+let evoGameOver = false;
+let evoAnimation = 0;
+let evoScore = 0;
+let evoGrowth = 0;
+
+const EVO_SPEED = 115;
+const EVO_SPACING = 5;
+const EVO_INITIAL_LENGTH = 22;
+const EVO_TURN_SPEED = 2.5;
+const EVO_HIT_DISTANCE = 12;
+
+let evoHead;
+let evoBody = [];
+let evoFood;
+let evoParticles = [];
+let evoDigestion = [];
+let evoStars = [];
+
+let evoPointerDown = false;
+let evoTarget = {x:0,y:0};
+let evoActivePointer = null;
+
+const evoRand = (a,b)=>Math.random()*(b-a)+a;
+const evoClamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+
+function resizeEvolution() {
+  const rect = evoCanvas.getBoundingClientRect();
+  if(!rect.width || !rect.height) return;
+
+  const oldW = EW || rect.width;
+  const oldH = EH || rect.height;
+
+  EDPR = Math.min(window.devicePixelRatio || 1,2);
+  EW = rect.width;
+  EH = rect.height;
+
+  evoCanvas.width = Math.round(EW*EDPR);
+  evoCanvas.height = Math.round(EH*EDPR);
+  evoCtx.setTransform(EDPR,0,0,EDPR,0,0);
+
+  if(evoHead) {
+    const sx = EW/oldW;
+    const sy = EH/oldH;
+
+    evoHead.x *= sx;
+    evoHead.y *= sy;
+    evoTarget.x *= sx;
+    evoTarget.y *= sy;
+
+    evoBody.forEach(p=>{
+      p.x *= sx;
+      p.y *= sy;
+    });
+
+    if(evoFood) {
+      evoFood.x *= sx;
+      evoFood.y *= sy;
+    }
+
+    evoStars.forEach(s=>{
+      s.x *= sx;
+      s.y *= sy;
+    });
+  }
+}
+
+window.addEventListener("resize",resizeEvolution);
+
+function initializeEvolution() {
+  resizeEvolution();
+
+  evoScore = 0;
+  evoGrowth = 0;
+  evoRunning = false;
+  evoGameOver = false;
+  evoPointerDown = false;
+  evoActivePointer = null;
+
+  evoHead = {
+    x:EW/2,
+    y:EH/2,
+    angle:-Math.PI/2
+  };
+
+  evoTarget = {
+    x:evoHead.x,
+    y:evoHead.y-100
+  };
+
+  evoBody = [];
+
+  for(let i=0;i<EVO_INITIAL_LENGTH;i++) {
+    evoBody.push({
+      x:evoHead.x,
+      y:evoHead.y+i*EVO_SPACING
+    });
+  }
+
+  evoParticles = [];
+  evoDigestion = [];
+  evoStars = [];
+
+  for(let i=0;i<65;i++) {
+    evoStars.push({
+      x:evoRand(0,EW),
+      y:evoRand(0,EH),
+      size:evoRand(.5,1.7),
+      alpha:evoRand(.15,.6)
+    });
+  }
+
+  evoFood = {
+    x:EW/2+75,
+    y:EH/2-100
+  };
+
+  evoScoreText.textContent = "0";
+  evoLevelText.textContent = "ENERGÍA: 0 · NIVEL: 1";
+  evoGameover.style.display = "none";
+  evoStartBtn.textContent = "▶ JUGAR";
+
+  drawEvolution(0);
+}
+
+function newEvolutionFood() {
+  const margin = 40;
+
+  evoFood = {
+    x:evoRand(margin,Math.max(margin+1,EW-margin)),
+    y:evoRand(55,Math.max(56,EH-margin))
+  };
+}
+
+function evolutionBurst(x,y) {
+  const colors = [
+    "#ff287c","#00eaff","#fff000",
+    "#9d55ff","#00ff9d","#ff862e"
+  ];
+
+  for(let i=0;i<48;i++) {
+    const a = evoRand(0,Math.PI*2);
+    const s = evoRand(50,260);
+
+    evoParticles.push({
+      x,y,
+      vx:Math.cos(a)*s,
+      vy:Math.sin(a)*s,
+      life:1,
+      size:evoRand(2,5),
+      color:colors[Math.floor(evoRand(0,colors.length))]
+    });
+  }
+}
+
+function evolutionEat() {
+  evoScore++;
+  evoGrowth++;
+
+  evolutionBurst(evoFood.x,evoFood.y);
+
+  evoDigestion.push({
+    progress:0,
+    size:9+Math.min(evoGrowth,18)*.45,
+    color:["#ff40bd","#00eeff","#ffe44d","#9d68ff"][evoScore%4]
+  });
+
+  newEvolutionFood();
+
+  evoScoreText.textContent = evoScore;
+  evoLevelText.textContent =
+    "ENERGÍA: "+evoScore+" · NIVEL: "+(1+Math.floor(evoScore/5));
+}
+
+function evolutionLose() {
+  if(!evoRunning) return;
+
+  evoRunning = false;
+  evoGameOver = true;
+  evoPointerDown = false;
+  evoActivePointer = null;
+
+  evoFinalScore.textContent = "ENERGÍA CONSEGUIDA: "+evoScore;
+  evoGameover.style.display = "flex";
+  evoStartBtn.textContent = "▶ VOLVER A JUGAR";
+}
+
+function evolutionAngleDifference(a,b) {
+  return Math.atan2(Math.sin(b-a),Math.cos(b-a));
+}
+
+function updateEvolution(dt) {
+  if(!evoRunning) return;
+
+  if(evoPointerDown) {
+    const dx = evoTarget.x-evoHead.x;
+    const dy = evoTarget.y-evoHead.y;
+    const distance = Math.hypot(dx,dy);
+
+    if(distance>30) {
+      const desired = Math.atan2(dy,dx);
+      const difference = evolutionAngleDifference(evoHead.angle,desired);
+
+      evoHead.angle += evoClamp(
+        difference,
+        -EVO_TURN_SPEED*dt,
+        EVO_TURN_SPEED*dt
+      );
+    }
+  }
+
+  const oldX = evoHead.x;
+  const oldY = evoHead.y;
+
+  evoHead.x += Math.cos(evoHead.angle)*EVO_SPEED*dt;
+  evoHead.y += Math.sin(evoHead.angle)*EVO_SPEED*dt;
+
+  if(
+    evoHead.x<EVO_HIT_DISTANCE ||
+    evoHead.x>EW-EVO_HIT_DISTANCE ||
+    evoHead.y<EVO_HIT_DISTANCE ||
+    evoHead.y>EH-EVO_HIT_DISTANCE
+  ) {
+    evolutionLose();
+    return;
+  }
+
+  evoBody[0].x = evoHead.x;
+  evoBody[0].y = evoHead.y;
+
+  for(let i=1;i<evoBody.length;i++) {
+    const p = evoBody[i];
+    const prev = evoBody[i-1];
+
+    const dx = prev.x-p.x;
+    const dy = prev.y-p.y;
+    const d = Math.hypot(dx,dy)||.001;
+
+    const correction = (d-EVO_SPACING)*Math.min(1,dt*35);
+
+    p.x += dx/d*correction;
+    p.y += dy/d*correction;
+  }
+
+  const wanted = EVO_INITIAL_LENGTH+evoGrowth*12;
+
+  while(evoBody.length<wanted) {
+    const p = evoBody[evoBody.length-1];
+    evoBody.push({x:p.x,y:p.y});
+  }
+
+  const moveDistance = Math.hypot(
+    evoHead.x-oldX,
+    evoHead.y-oldY
+  );
+
+  const checks = Math.max(1,Math.ceil(moveDistance/3));
+
+  for(let j=1;j<=checks;j++) {
+    const fraction = j/checks;
+    const hx = oldX+(evoHead.x-oldX)*fraction;
+    const hy = oldY+(evoHead.y-oldY)*fraction;
+
+    for(let i=10;i<evoBody.length;i++) {
+      const p = evoBody[i];
+
+      if(Math.hypot(hx-p.x,hy-p.y)<EVO_HIT_DISTANCE) {
+        evolutionLose();
+        return;
+      }
+    }
+  }
+
+  if(Math.hypot(evoFood.x-evoHead.x,evoFood.y-evoHead.y)<19) {
+    evolutionEat();
+  }
+
+  for(let i=evoDigestion.length-1;i>=0;i--) {
+    evoDigestion[i].progress += dt*.8;
+
+    if(evoDigestion[i].progress>=1) {
+      evoDigestion.splice(i,1);
+    }
+  }
+
+  for(let i=evoParticles.length-1;i>=0;i--) {
+    const p = evoParticles[i];
+
+    p.x += p.vx*dt;
+    p.y += p.vy*dt;
+    p.vx *= Math.pow(.96,dt*60);
+    p.vy *= Math.pow(.96,dt*60);
+    p.vy += 35*dt;
+    p.life -= dt*1.15;
+
+    if(p.life<=0) {
+      evoParticles.splice(i,1);
+    }
+  }
+}
+
+function drawEvolutionBackground(t) {
+  evoCtx.fillStyle = "#03050c";
+  evoCtx.fillRect(0,0,EW,EH);
+
+  evoCtx.strokeStyle = "rgba(0,230,255,.035)";
+  evoCtx.lineWidth = 1;
+
+  for(let x=0;x<EW;x+=45) {
+    evoCtx.beginPath();
+    evoCtx.moveTo(x,0);
+    evoCtx.lineTo(x,EH);
+    evoCtx.stroke();
+  }
+
+  for(let y=0;y<EH;y+=45) {
+    evoCtx.beginPath();
+    evoCtx.moveTo(0,y);
+    evoCtx.lineTo(EW,y);
+    evoCtx.stroke();
+  }
+
+  for(const s of evoStars) {
+    evoCtx.globalAlpha = s.alpha*(.7+.3*Math.sin(t/700+s.x));
+    evoCtx.fillStyle = "#a8eaff";
+    evoCtx.beginPath();
+    evoCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    evoCtx.fill();
+  }
+
+  evoCtx.globalAlpha = 1;
+}
+
+function drawEvolutionFood(t) {
+  const pulse = 1+Math.sin(t/180)*.12;
+
+  evoCtx.save();
+  evoCtx.translate(evoFood.x,evoFood.y);
+  evoCtx.scale(pulse,pulse);
+  evoCtx.shadowColor = "#ff38d5";
+  evoCtx.shadowBlur = 30;
+
+  const g = evoCtx.createRadialGradient(-5,-5,1,0,0,18);
+  g.addColorStop(0,"#fff");
+  g.addColorStop(.35,"#ff9af0");
+  g.addColorStop(1,"#b900ff");
+
+  evoCtx.fillStyle = g;
+  evoCtx.beginPath();
+  evoCtx.arc(0,0,13,0,Math.PI*2);
+  evoCtx.fill();
+
+  evoCtx.strokeStyle = "#ffb9fa";
+  evoCtx.lineWidth = 2;
+  evoCtx.beginPath();
+  evoCtx.arc(0,0,20,0,Math.PI*2);
+  evoCtx.stroke();
+
+  evoCtx.restore();
+}
+
+function drawEvolutionBody() {
+  const radius = 3.5+Math.min(evoGrowth,25)*.24;
+
+  evoCtx.save();
+  evoCtx.lineCap = "round";
+  evoCtx.lineJoin = "round";
+
+  evoCtx.beginPath();
+
+  for(let i=0;i<evoBody.length;i+=2) {
+    const p = evoBody[i];
+
+    if(i===0) evoCtx.moveTo(p.x,p.y);
+    else evoCtx.lineTo(p.x,p.y);
+  }
+
+  evoCtx.strokeStyle = "rgba(0,0,0,.5)";
+  evoCtx.lineWidth = radius*2+5;
+  evoCtx.stroke();
+
+  const g = evoCtx.createLinearGradient(
+    evoHead.x,evoHead.y,
+    evoBody[evoBody.length-1].x,
+    evoBody[evoBody.length-1].y
+  );
+
+  g.addColorStop(0,"#c3fff6");
+  g.addColorStop(.3,"#00e7c1");
+  g.addColorStop(.7,"#007cbd");
+  g.addColorStop(1,"#182a72");
+
+  evoCtx.strokeStyle = g;
+  evoCtx.lineWidth = radius*2;
+  evoCtx.shadowColor = "#00ffc8";
+  evoCtx.shadowBlur = 16;
+  evoCtx.stroke();
+
+  evoCtx.strokeStyle = "rgba(255,255,255,.25)";
+  evoCtx.lineWidth = 1.5;
+  evoCtx.shadowBlur = 0;
+  evoCtx.stroke();
+
+  for(const d of evoDigestion) {
+    const i = Math.floor(2+d.progress*(evoBody.length*.7));
+    const p = evoBody[Math.min(i,evoBody.length-1)];
+    const r = d.size*Math.sin(Math.PI*d.progress);
+
+    if(r>0) {
+      evoCtx.fillStyle = d.color;
+      evoCtx.shadowColor = d.color;
+      evoCtx.shadowBlur = 22;
+      evoCtx.beginPath();
+      evoCtx.arc(p.x,p.y,radius+r,0,Math.PI*2);
+      evoCtx.fill();
+
+      evoCtx.fillStyle = "#fff";
+      evoCtx.beginPath();
+      evoCtx.arc(p.x,p.y,r*.45,0,Math.PI*2);
+      evoCtx.fill();
+    }
+  }
+
+  evoCtx.restore();
+}
+
+function drawEvolutionHead() {
+  const r = 7+Math.min(evoGrowth,25)*.2;
+
+  evoCtx.save();
+  evoCtx.translate(evoHead.x,evoHead.y);
+  evoCtx.rotate(evoHead.angle);
+  evoCtx.shadowColor = "#00ffe0";
+  evoCtx.shadowBlur = 24;
+
+  const g = evoCtx.createRadialGradient(-4,-4,1,0,0,r+4);
+  g.addColorStop(0,"#eaffff");
+  g.addColorStop(.4,"#00ffd0");
+  g.addColorStop(1,"#008caa");
+
+  evoCtx.fillStyle = g;
+  evoCtx.beginPath();
+  evoCtx.ellipse(0,0,r+4,r,0,0,Math.PI*2);
+  evoCtx.fill();
+
+  for(const side of [-1,1]) {
+    evoCtx.fillStyle = "#07121b";
+    evoCtx.beginPath();
+    evoCtx.arc(4,side*4,2.5,0,Math.PI*2);
+    evoCtx.fill();
+
+    evoCtx.fillStyle = "#fff";
+    evoCtx.beginPath();
+    evoCtx.arc(5,side*4-1,1,0,Math.PI*2);
+    evoCtx.fill();
+  }
+
+  evoCtx.restore();
+}
+
+function drawEvolutionDigestion() {
+  for(const d of evoDigestion) {
+    const i = Math.floor(2+d.progress*(evoBody.length*.7));
+    const p = evoBody[Math.min(i,evoBody.length-1)];
+
+    if(!p) continue;
+
+    evoCtx.globalAlpha = 1-d.progress;
+    evoCtx.fillStyle = d.color;
+    evoCtx.shadowColor = d.color;
+    evoCtx.shadowBlur = 18;
+    evoCtx.beginPath();
+    evoCtx.arc(p.x,p.y,3,0,Math.PI*2);
+    evoCtx.fill();
+  }
+
+  evoCtx.globalAlpha = 1;
+  evoCtx.shadowBlur = 0;
+}
+
+function drawEvolutionParticles() {
+  for(const p of evoParticles) {
+    evoCtx.globalAlpha = Math.max(0,p.life);
+    evoCtx.fillStyle = p.color;
+    evoCtx.shadowColor = p.color;
+    evoCtx.shadowBlur = 13;
+    evoCtx.beginPath();
+    evoCtx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
+    evoCtx.fill();
+  }
+
+  evoCtx.globalAlpha = 1;
+  evoCtx.shadowBlur = 0;
+}
+
+function drawEvolution(t) {
+  if(!EW || !EH) return;
+
+  drawEvolutionBackground(t);
+  drawEvolutionFood(t);
+  drawEvolutionBody();
+  drawEvolutionDigestion();
+  drawEvolutionHead();
+  drawEvolutionParticles();
+}
+
+function evolutionLoop(now) {
+  if(!evoRunning) return;
+
+  let elapsed = Math.min((now-evoLast)/1000||0,.05);
+  evoLast = now;
+
+  const steps = Math.max(1,Math.ceil(elapsed/(1/120)));
+  const dt = elapsed/steps;
+
+  for(let i=0;i<steps && evoRunning;i++) {
+    updateEvolution(dt);
+  }
+
+  drawEvolution(now);
+
+  if(evoRunning) {
+    evoAnimation = requestAnimationFrame(evolutionLoop);
+  }
+}
+
+function startEvolution() {
+  if(evoRunning) return;
+
+  if(evoGameOver) {
+    initializeEvolution();
+  }
+
+  evoRunning = true;
+  evoGameOver = false;
+  evoGameover.style.display = "none";
+  evoStartBtn.textContent = "▶ EN JUEGO";
+
+  evoLast = performance.now();
+  cancelAnimationFrame(evoAnimation);
+  evoAnimation = requestAnimationFrame(evolutionLoop);
+}
+
+function pauseEvolution() {
+  if(!evoRunning) return;
+
+  evoRunning = false;
+  evoPointerDown = false;
+  evoActivePointer = null;
+
+  cancelAnimationFrame(evoAnimation);
+  evoStartBtn.textContent = "▶ CONTINUAR";
+
+  drawEvolution(performance.now());
+
+  evoCtx.fillStyle = "#0009";
+  evoCtx.fillRect(0,0,EW,EH);
+  evoCtx.textAlign = "center";
+  evoCtx.fillStyle = "#83fff0";
+  evoCtx.shadowColor = "#00ffe0";
+  evoCtx.shadowBlur = 18;
+  evoCtx.font = "bold 30px Arial";
+  evoCtx.fillText("PAUSADO",EW/2,EH/2);
+  evoCtx.shadowBlur = 0;
+}
+
+function restartEvolution() {
+  cancelAnimationFrame(evoAnimation);
+  initializeEvolution();
+}
+
+evoCanvas.addEventListener("pointerdown",e=>{
+  if(!evoRunning) return;
+
+  e.preventDefault();
+
+  evoActivePointer = e.pointerId;
+  evoPointerDown = true;
+  evoTarget.x = e.clientX-evoCanvas.getBoundingClientRect().left;
+  evoTarget.y = e.clientY-evoCanvas.getBoundingClientRect().top;
+
+  try {
+    evoCanvas.setPointerCapture(e.pointerId);
+  } catch(err) {}
+});
+
+evoCanvas.addEventListener("pointermove",e=>{
+  if(!evoRunning || !evoPointerDown || e.pointerId!==evoActivePointer) return;
+
+  e.preventDefault();
+
+  const rect = evoCanvas.getBoundingClientRect();
+  evoTarget.x = e.clientX-rect.left;
+  evoTarget.y = e.clientY-rect.top;
+});
+
+function releaseEvolutionPointer(e) {
+  if(e.pointerId!==evoActivePointer) return;
+
+  evoPointerDown = false;
+  evoActivePointer = null;
+}
+
+evoCanvas.addEventListener("pointerup",releaseEvolutionPointer);
+evoCanvas.addEventListener("pointercancel",releaseEvolutionPointer);
+
+evoCanvas.addEventListener("lostpointercapture",()=>{
+  evoPointerDown = false;
+  evoActivePointer = null;
+});
+
+initializeEvolution();
+
 </script>
+
 </body>
 </html>
